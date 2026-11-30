@@ -26,7 +26,13 @@ export const produtosModel = conn.define("protudos",
                     msg: "O campo quantidade precisa ser numérico!"
                 }
             }
+        },
+        imagem : {
+            type: DataTypes.TEXT,
+            allowNull: false
         }
     },
-    {}
+    {
+        timestamps: false
+    }
 )
