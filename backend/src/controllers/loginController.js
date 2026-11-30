@@ -5,7 +5,7 @@ export const efetuarLogin = (req, res) => {
     }
 
     try {
-        if (email !== "admim@email.com" || senha !== "adm123@") {
+        if (email !== "admin@email.com" || senha !== "adm123@") {
             return res.status(400).json({ message: "Credências inválidas!" })
         }
 

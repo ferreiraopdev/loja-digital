@@ -1,6 +1,41 @@
+import { useState } from "react"
 import "./cssComponents/login.scss"
+import { URL } from "../utils/url.js";
+import { useNavigate } from "react-router-dom"
 
 const Login = () => {
+    const [email, setEmail] = useState("");
+    const [senha, setSenha] = useState("");
+    const [error, setError] = useState("");
+
+    const navigate = useNavigate()
+
+    const handleSubmit = async (e) => {
+        e.preventDefault()
+
+        try {
+            const res = await fetch(`${URL}/login`, {
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                method: "POST",
+                body: JSON.stringify({
+                    email,
+                    senha
+                })
+            })
+
+            if (!res.ok) {
+                const date = await res.json()
+                setError(date.message)
+                throw new Error(`${res.status} Error`)
+            }
+
+            navigate("/")
+        } catch (error) {
+            console.log(error)
+        }
+    }
     return (
         <main className="caixa-login">
             <div className='caixa-imagem'>
@@ -11,7 +46,7 @@ const Login = () => {
                     <p>Peças com propósito. Uma gestão mais simples</p>
                 </div>
             </div>
-            <div className='caixa-formulario'>
+            <form onSubmit={(e) => handleSubmit(e)} className='caixa-formulario'>
                 <button style={{background: 'none', border: 'none', color: 'var(--fontcolor)'}}>← Voltar para loja</button>
                 <div className="caixa-adm">
                     <p style={{fontSize: '0.9rem'}}>ÁREA ADMINISTRATIVA</p>
@@ -21,16 +56,17 @@ const Login = () => {
                     </div>
                     <div className="caixa-input">
                         <p>E-mail</p>
-                        <input type="text" placeholder='Digite seu e-mail aqui' />
+                        <input type="text" onChange={(e) => setEmail(e.target.value)} placeholder='Digite seu e-mail aqui' />
                     </div>
                     <div className="caixa-input">
                         <p>Senha</p>
-                        <input type="password" placeholder='Digte sua senha aqui' />
+                        <input type="password" onChange={(e) => setSenha(e.target.value)} placeholder='Digte sua senha aqui' />
                     </div>
-                    <button style={{marginTop: '1rem'}}>Entrar no painel</button>
+                    <button type="submit" style={{marginTop: '1rem'}}>Entrar no painel</button>
+                    <p style={{textAlign: 'center', textDecoration: 'underline'}}>{error}</p>
                 </div>
                 <p style={{ margin: '0 auto' }}>acesso restrito a administradores autorizados</p>
-            </div>
+            </form>
         </ main>
     )
 }

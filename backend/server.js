@@ -2,9 +2,9 @@ import app from "./app.js";
 import { conn } from "./src/config/conn.js";
 
 const port = 3333
-const listenServer = () => {
+const listenServer = async () => {
     try {
-        conn.sync()
+        await conn.sync()
         app.listen(port, () => {
             console.log("Server running on: http://localhost:"+port)
         })

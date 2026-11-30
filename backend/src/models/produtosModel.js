@@ -1,7 +1,7 @@
 import { DataTypes } from "sequelize";
 import { conn } from "../config/conn.js";
 
-export const produtosModel = conn.define("protudos",
+export const produtosModel = conn.define("produtos",
     {
         id: {
             type: DataTypes.INTEGER,
