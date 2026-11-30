@@ -41,7 +41,7 @@ const Login = () => {
             <div className='caixa-imagem'>
                 <h1>JarviStore</h1>
                 <div className="caixa-anuncio">
-                    <p className="contraste-fundo" style={{padding: '0.5rem 1rem', fontWeight: '700', borderRadius: '12px', fontSize: '0.7rem'}}>PROGRAMAÇÃO PARA VIVEM BEM</p>
+                    <p style={{background: 'var(--bgcolor)', color: 'var(--fontcolor)', padding: '0.5rem 1rem', fontWeight: '700', borderRadius: '12px', fontSize: '0.7rem'}}>PROGRAMAÇÃO PARA VIVEM BEM</p>
                     <h1 style={{fontWeight: '100', lineHeight: '5rem', letterSpacing: '0.1rem'}}>O essencial transforma o seu código.</h1>
                     <p>Peças com propósito. Uma gestão mais simples</p>
                 </div>
