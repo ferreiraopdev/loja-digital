@@ -20,4 +20,15 @@ button {
 body {
     height: 100vh;
     width: 100vw;
+    background-color: var(--bgcolor);
+}
+
+a {
+    color: var(--fontcolor);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+h1 {
+    font-size: 2rem;
 }

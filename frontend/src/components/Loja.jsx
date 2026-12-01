@@ -1,6 +1,11 @@
+import Navbar from "./Navbar"
+
 const Loja = () => {
   return (
-    <div>Loja</div>
+    <>
+      <Navbar />
+      <div>Loja</div>
+    </>
   )
 }
 

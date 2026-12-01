@@ -1,0 +1,38 @@
+.nav-loja {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--brothercolor);
+    color: var(--fontcolor);
+    padding: 1rem;
+    width: 100%;
+}
+
+.logo-abas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 30%;
+}
+
+.abas {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.adm-carrinho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 20%;
+}
+
+.adm-carrinho button {
+    padding: 1rem 2.5rem;
+    background-color: var(--bgcolor);
+    color: var(--fontcolor);
+    border: 1px solid var(--brothercolor);
+    border-radius: 12px;
+}
